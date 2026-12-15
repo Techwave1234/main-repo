@@ -63,11 +63,11 @@ bun run typecheck
   - Invalid fields return `422` with `fieldErrors`; bad JSON is `400`;
     `GET /api/health` returns `{ ok: true }`.
 
-    The routes live in `src/worker/app.ts` and are shared by the Cloudflare
-  Worker (`src/worker/index.ts`) and the Vercel serverless function
+    The routes live in `api/_app.ts` and are shared by the Cloudflare Worker
+  (`src/worker/index.ts`) and the Vercel serverless function
   (`api/[[...route]].ts`). The rules live in `src/shared/validation.ts` and are
   shared by the pages and the API. Submissions are validated but not stored:
-  connect the handlers in `src/worker/app.ts` to email, a CRM or a database to
+  connect the handlers in `api/_app.ts` to email, a CRM or a database to
   keep them. Replace the placeholder phone, WhatsApp number and email address
   in `SITE` with your real details before going live.
 
