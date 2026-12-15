@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 
-import { api } from '../../api/_app'
+import { api } from '../../api/app'
 
 // The Cloudflare Worker in front of the static site: serves the shared /api
 // routes and falls through to the built assets (SPA mode). The same API runs
