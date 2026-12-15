@@ -11,7 +11,7 @@ import {
   TIME_SLOTS,
   TITLE_DOCUMENTS,
   TITLE_TYPES,
-} from './data'
+} from './data.js'
 
 // Validation shared by the forms (instant feedback) and the Worker (the
 // authority). Each validator returns a map of field -> message; empty = valid.

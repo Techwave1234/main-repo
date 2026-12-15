@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 
-import { validateContact, validateInspection, validateListing, type FieldErrors } from './validation'
+import { validateContact, validateInspection, validateListing, type FieldErrors } from './validation.js'
 
 // The API routes shared by the Cloudflare Worker (src/worker/index.ts) and the
 // Vercel serverless function (api/[[...route]].ts). Form routes validate input
