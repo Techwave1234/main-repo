@@ -9,6 +9,7 @@ import { PropertyFilters } from '../components/PropertyFilters'
 import { SITE, SORT_OPTIONS } from '../data'
 import { cx } from '../lib/cx'
 import { whatsappUrl } from '../lib/format'
+import { useListings } from '../lib/listings'
 import {
   activeChips,
   activeFilterCount,
@@ -25,8 +26,9 @@ import { WhatsAppIcon } from '../components/icons'
 export function Listings({ mode }: { mode: ListingsMode }) {
   const [params, setParams] = useSearchParams()
   const [showFilters, setShowFilters] = useState(false)
+  const { properties } = useListings()
   const filters = useMemo(() => readFilters(params, mode), [params, mode])
-  const results = useMemo(() => filterProperties(filters, mode), [filters, mode])
+  const results = useMemo(() => filterProperties(properties, filters, mode), [properties, filters, mode])
   const count = activeFilterCount(filters, mode)
   const chips = activeChips(filters, mode)
 

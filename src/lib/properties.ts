@@ -1,4 +1,4 @@
-import { LAND_TYPES, PROPERTIES, PROPERTY_TYPES, SORT_OPTIONS, type Property, type SortKey } from '../data'
+import { LAND_TYPES, PROPERTY_TYPES, SORT_OPTIONS, type Property, type SortKey } from '../data'
 
 export type ListingsMode = 'buy' | 'rent'
 
@@ -42,20 +42,23 @@ export function typeOptionsFor(mode: ListingsMode, purpose: string): readonly st
   return PROPERTY_TYPES
 }
 
-export function filterProperties(filters: Filters, mode: ListingsMode): Property[] {
+export function filterProperties(properties: Property[], filters: Filters, mode: ListingsMode): Property[] {
   const q = filters.q.trim().toLowerCase()
   const terms = q.split(/\s+/).filter(Boolean)
   const min = filters.min ? Number(filters.min) : 0
   const max = filters.max ? Number(filters.max) : 0
   const beds = filters.beds ? Number(filters.beds) : 0
 
-  const list = PROPERTIES.filter((p) => {
+  const list = properties.filter((p) => {
     if (mode === 'rent' ? p.purpose !== 'Rent' : p.purpose === 'Rent') return false
     if (filters.purpose && p.purpose !== filters.purpose) return false
     if (filters.state && p.state !== filters.state) return false
     if (filters.city && p.city !== filters.city) return false
     if (filters.type && p.type !== filters.type) return false
-    if (filters.title && p.titleType !== filters.title) return false
+    if (filters.title) {
+      // Gazette is the public notice tied to excision-backed land.
+      if (filters.title === 'Gazette' ? p.titleType !== 'Excision' : p.titleType !== filters.title) return false
+    }
     if (beds && p.beds < beds) return false
     if (min && p.price < min) return false
     if (max && p.price > max) return false

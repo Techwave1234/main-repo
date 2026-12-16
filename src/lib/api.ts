@@ -2,13 +2,17 @@ export type ApiResult<T = unknown> =
   | { ok: true; data: T }
   | { ok: false; error: string; fieldErrors?: Record<string, string> }
 
-/** POST JSON to a worker route and normalise the response. */
-export async function postJson<T = unknown>(url: string, body: unknown): Promise<ApiResult<T>> {
+type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+
+/** Send a JSON request to a worker route and normalise the response. */
+export async function apiRequest<T = unknown>(method: Method, url: string, body?: unknown): Promise<ApiResult<T>> {
   try {
     const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body),
+      method,
+      credentials: 'same-origin',
+      cache: 'no-store',
+      headers: body === undefined ? undefined : { 'content-type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
     })
     const json = (await res.json().catch(() => ({}))) as Record<string, unknown>
     if (!res.ok) {
@@ -23,3 +27,6 @@ export async function postJson<T = unknown>(url: string, body: unknown): Promise
     return { ok: false, error: 'We could not reach the server. Check your connection and try again.' }
   }
 }
+
+/** POST JSON to a worker route and normalise the response. */
+export const postJson = <T = unknown>(url: string, body: unknown) => apiRequest<T>('POST', url, body)

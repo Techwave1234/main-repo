@@ -2,7 +2,7 @@ import { House, KeyRound, LandPlot, Search } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 
-import { CITIES_BY_STATE, HOUSE_TYPES, LAND_TYPES, PRICE_RANGES, PURPOSES, STATES, type Purpose } from '../data'
+import { CITIES_BY_STATE, HOUSE_TYPES, LAND_TYPES, PRICE_RANGES, PURPOSES, RENT_PRICE_RANGES, STATES, type Purpose } from '../data'
 import { cx } from '../lib/cx'
 import { Button } from './Button'
 import { Select } from './Field'
@@ -13,6 +13,13 @@ const PURPOSE_ICONS: Record<Purpose, typeof House> = {
   Rent: KeyRound,
 }
 
+const TITLE_FILTERS = [
+  { value: '', label: 'All Titles' },
+  { value: 'C of O', label: 'C of O' },
+  { value: "Governor's Consent", label: "Governor's Consent" },
+  { value: 'Gazette', label: 'Gazette' },
+] as const
+
 const labelClass = 'mb-1.5 block text-[10.5px] font-bold tracking-[0.16em] text-muted uppercase'
 
 /** Home hero smart search: purpose tabs plus state, city, type and budget. */
@@ -22,14 +29,17 @@ export function SearchBar({ className }: { className?: string }) {
   const [state, setState] = useState('')
   const [city, setCity] = useState('')
   const [type, setType] = useState('')
+  const [title, setTitle] = useState('')
   const [rangeIdx, setRangeIdx] = useState(0)
 
   const cities = state ? (CITIES_BY_STATE[state] ?? []) : []
   const types = purpose === 'Buy Land' ? LAND_TYPES : HOUSE_TYPES
+  const ranges = purpose === 'Rent' ? RENT_PRICE_RANGES : PRICE_RANGES
 
   function choosePurpose(next: Purpose) {
     setPurpose(next)
     setType('')
+    setRangeIdx(0)
   }
 
   function submit(e: FormEvent) {
@@ -39,7 +49,8 @@ export function SearchBar({ className }: { className?: string }) {
     if (state) params.set('state', state)
     if (city) params.set('city', city)
     if (type) params.set('type', type)
-    const range = PRICE_RANGES[rangeIdx]
+    if (title) params.set('title', title)
+    const range = ranges[rangeIdx]
     if (range.min) params.set('min', String(range.min))
     if (range.max) params.set('max', String(range.max))
     const query = params.toString()
@@ -85,7 +96,7 @@ export function SearchBar({ className }: { className?: string }) {
         </p>
       </div>
 
-      <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-[1.05fr_1.05fr_1fr_1fr_auto] lg:items-end">
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.05fr_1.05fr_1fr_1fr_1fr_auto] xl:items-end">
         <div>
           <label htmlFor="search-state" className={labelClass}>
             State
@@ -133,11 +144,23 @@ export function SearchBar({ className }: { className?: string }) {
           </Select>
         </div>
         <div>
+          <label htmlFor="search-title" className={labelClass}>
+            Title type
+          </label>
+          <Select id="search-title" value={title} onChange={(e) => setTitle(e.target.value)}>
+            {TITLE_FILTERS.map((t) => (
+              <option key={t.value} value={t.value}>
+                {t.label}
+              </option>
+            ))}
+          </Select>
+        </div>
+        <div>
           <label htmlFor="search-budget" className={labelClass}>
             Budget (₦)
           </label>
           <Select id="search-budget" value={rangeIdx} onChange={(e) => setRangeIdx(Number(e.target.value))}>
-            {PRICE_RANGES.map((r, i) => (
+            {ranges.map((r, i) => (
               <option key={r.label} value={i}>
                 {r.label}
               </option>
@@ -149,7 +172,7 @@ export function SearchBar({ className }: { className?: string }) {
           variant="primary"
           size="lg"
           icon={<Search className="size-[18px]" aria-hidden />}
-          className="h-11 w-full px-7 md:col-span-2 lg:col-span-1 lg:w-auto"
+          className="h-11 w-full px-7 sm:col-span-2 lg:col-span-1 xl:w-auto"
         >
           Search
         </Button>

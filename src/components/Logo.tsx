@@ -1,7 +1,13 @@
-import { Link } from 'react-router'
+import type { MouseEvent } from 'react'
+import { Link, useNavigate } from 'react-router'
 
 import { SITE } from '../data'
+import { unlockAdmin } from '../lib/admin'
 import { cx } from '../lib/cx'
+
+const LOGO_CLICK_WINDOW_MS = 2000
+const LOGO_CLICK_TARGET = 5
+let logoTaps: number[] = []
 
 export function LogoMark({ className }: { className?: string }) {
   return (
@@ -28,10 +34,26 @@ export function LogoMark({ className }: { className?: string }) {
 }
 
 export function Logo({ tone = 'light', className, onClick }: { tone?: 'light' | 'dark'; className?: string; onClick?: () => void }) {
+  const navigate = useNavigate()
+
+  function handleClick(e: MouseEvent<HTMLAnchorElement>) {
+    const now = Date.now()
+    logoTaps = [...logoTaps.filter((t) => now - t <= LOGO_CLICK_WINDOW_MS), now]
+    if (logoTaps.length >= LOGO_CLICK_TARGET) {
+      logoTaps = []
+      e.preventDefault()
+      onClick?.()
+      unlockAdmin()
+      navigate('/admin')
+      return
+    }
+    onClick?.()
+  }
+
   return (
     <Link
       to="/"
-      onClick={onClick}
+      onClick={handleClick}
       aria-label={`${SITE.name} — home`}
       className={cx('group inline-flex shrink-0 items-center gap-3', className)}
     >

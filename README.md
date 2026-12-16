@@ -19,8 +19,8 @@ and off-white `#F8FAFC`. All prices are shown in Nigerian Naira (₦).
   Bungalow, Flat, Commercial, Dry Land, Estate Plot) and land title status
   (C of O, R of O, Governor's Consent, Excision, Registered Survey), plus
   keyword search and sorting.
-- **Property detail** (`/property/:slug`): photo gallery, video walkthrough
-  embed, description, features, neighbourhood highlights, interactive Google
+- **Property detail** (`/property/:slug`): photo gallery, description,
+  features, neighbourhood highlights, interactive Google
   Map pin, installment/payment plan calculator (down payment %, duration in
   months, monthly and quarterly estimates), inline and sticky "Chat on
   WhatsApp" (pre-filled with title and link) and "Call Agent" buttons, and an
@@ -31,7 +31,58 @@ and off-white `#F8FAFC`. All prices are shown in Nigerian Naira (₦).
   previews, asking price, owner contact and review before submitting.
 - **About Us** (`/about`) and **Contact** (`/contact`): agency story, title
   vetting process, office contacts and a contact form.
+- **Admin** (`/admin`): hidden listing manager, protected by a server-side
+  password. Click the site logo 5 times quickly to open the sign-in screen. It
+  is not linked in the public menu. Admins can add, edit, hide, show and delete
+  listings.
 - A 404 page.
+
+## Admin login
+
+The hidden admin page at `/admin` needs a password that is checked on the
+server. Set these environment variables:
+
+- `ADMIN_PASSWORD` (required in production): the private password for
+  `/admin`. In production it must be set and must not be `emarald acres`. If
+  it is missing, admin login is turned off.
+- `ADMIN_SESSION_SECRET` (optional but recommended): a long random string used
+  to sign the session cookie. If it is missing, the server derives the signing
+  key from the admin password.
+- `ALLOW_DEFAULT_ADMIN_PASSWORD` (local development only): set it to `true` in
+  `.dev.vars` to allow the password `emarald acres` when `ADMIN_PASSWORD` is
+  not set. Do not set this in production.
+
+For local development, copy `.dev.vars.example` to `.dev.vars` and fill in the
+values. For Vercel, add the same names in Project Settings -> Environment
+Variables, then redeploy. Do not set `ALLOW_DEFAULT_ADMIN_PASSWORD` in Vercel.
+The session cookie is HttpOnly, SameSite=Strict and lasts for 12 hours. A
+password change invalidates old sessions when `ADMIN_SESSION_SECRET` is not
+set.
+
+Each admin login is saved in the `public.emerald_acres_admin_sessions` table in
+Supabase. Admin routes check this row on every request. Sign out deletes the
+row, so an old copied cookie cannot access admin routes after sign-out. Expired
+rows are removed on later sign-ins.
+
+The login limit is stored in the `public.emerald_acres_admin_login_limits`
+table in Supabase. Ten wrong passwords from one IP address block that IP for 15
+minutes. The limit survives server restarts. The table stores a hash of the IP
+address, not the IP address itself.
+
+## Listing storage
+
+Admin listing changes are stored in Supabase. Set these environment variables
+on the server:
+
+- `SUPABASE_URL` (required): your Supabase project URL.
+- `SUPABASE_SERVICE_ROLE_KEY` (required): the server-only service role key.
+  Keep this key out of the browser and out of Git.
+
+The table is `public.emerald_acres_properties`. Row level security is enabled
+with no public policies, so only the server key can read or write it. The
+public site reads visible listings from `GET /api/properties`. If the Supabase
+variables are missing, the public site falls back to the built-in listings
+and admin changes show a setup error.
 
 ## Run it
 

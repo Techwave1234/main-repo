@@ -1,9 +1,10 @@
-import { Clock, Menu, Phone, Plus, X } from 'lucide-react'
+import { Menu, Phone, Plus, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 
-import { SITE, findProperty } from '../data'
+import { SITE } from '../data'
 import { cx } from '../lib/cx'
+import { useListings } from '../lib/listings'
 import { whatsappUrl } from '../lib/format'
 import { ButtonAnchor, ButtonLink } from './Button'
 import { Logo } from './Logo'
@@ -20,6 +21,7 @@ export const NAV = [
 export function Header() {
   const [menu, setMenu] = useState(false)
   const { pathname, search } = useLocation()
+  const { findProperty } = useListings()
 
   useEffect(() => {
     setMenu(false)
@@ -47,23 +49,24 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40">
-      {/* Utility strip */}
+      {/* Utility strip: trust signals and direct WhatsApp chat */}
       <div className="on-dark border-b border-gold/25 bg-brand-deep text-white">
-        <div className="container-page flex h-9 items-center justify-between gap-4 text-[11.5px] tracking-wide text-white/80">
+        <div className="container-page flex h-9 items-center justify-between gap-3 text-[11px] tracking-wide text-white/85 sm:text-[11.5px]">
           <p className="flex min-w-0 items-center gap-2 truncate">
             <span className="inline-block size-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
-            <span className="truncate">Nationwide coverage: all 36 states + FCT Abuja</span>
-          </p>
-          <div className="hidden items-center gap-5 sm:flex">
-            <span className="hidden items-center gap-1.5 md:inline-flex">
-              <Clock className="size-3.5 text-gold-2" aria-hidden />
-              {SITE.hours}
+            <span className="truncate">
+              RC: 1849201 <span className="text-gold-2">•</span> LASRERA &amp; REDAN Verified
             </span>
-            <a href={SITE.phoneHref} className="inline-flex items-center gap-1.5 font-semibold text-white transition-colors hover:text-gold-2">
-              <Phone className="size-3.5 text-gold-2" aria-hidden />
-              <span className="tabular">{SITE.phone}</span>
-            </a>
-          </div>
+          </p>
+          <a
+            href={whatsappUrl(SITE.whatsapp, `Hello ${SITE.name}, I would like to speak with an agent about a property.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-white transition-colors hover:text-gold-2"
+          >
+            <WhatsAppIcon className="size-3.5 text-gold-2" />
+            Chat on WhatsApp
+          </a>
         </div>
       </div>
 
@@ -72,7 +75,7 @@ export function Header() {
         <div className="container-page flex h-[76px] items-center justify-between gap-4 md:h-20">
           <Logo />
 
-          <nav aria-label="Main" className="hidden items-center gap-1.5 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-1.5 xl:flex">
             {NAV.map((n) => {
               const active = isActive(n.to, 'end' in n ? n.end : undefined)
               return (
@@ -101,7 +104,7 @@ export function Header() {
           <div className="flex items-center gap-2.5">
             <a
               href={SITE.phoneHref}
-              className="round mr-1 hidden h-10 items-center gap-2 rounded-full px-3 text-sm font-semibold text-charcoal transition-colors hover:bg-gold-soft xl:inline-flex"
+              className="round mr-1 hidden h-10 items-center gap-2 rounded-full px-3 text-sm font-semibold text-charcoal transition-colors hover:bg-gold-soft lg:inline-flex"
             >
               <Phone className="size-4 text-brand-2" aria-hidden />
               <span className="tabular">{SITE.phone}</span>
@@ -116,7 +119,7 @@ export function Header() {
               onClick={() => setMenu(true)}
               aria-label="Open menu"
               aria-expanded={menu}
-              className="round inline-flex size-11 items-center justify-center rounded-full bg-gradient-to-b from-brand-2 to-brand text-white shadow-[0_10px_20px_-14px_rgb(6_78_59/0.9)] hover:from-brand-3 hover:to-brand-2 lg:hidden"
+              className="round inline-flex size-11 items-center justify-center rounded-full bg-gradient-to-b from-brand-2 to-brand text-white shadow-[0_10px_20px_-14px_rgb(6_78_59/0.9)] hover:from-brand-3 hover:to-brand-2 xl:hidden"
             >
               <Menu className="size-5" aria-hidden />
             </button>
@@ -126,7 +129,7 @@ export function Header() {
 
       {/* Mobile menu */}
       {menu && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+        <div className="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Menu">
           <button type="button" aria-label="Close menu" className="absolute inset-0 bg-brand-ink/70 backdrop-blur-[3px]" onClick={() => setMenu(false)} />
           <div className="on-dark absolute inset-y-0 right-0 flex w-[min(370px,90vw)] flex-col gap-6 overflow-y-auto bg-gradient-to-b from-brand-deep to-brand-ink p-5 text-white shadow-[var(--shadow-float)]">
             <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
@@ -179,7 +182,8 @@ export function Header() {
                 Chat on WhatsApp
               </ButtonAnchor>
               <ButtonAnchor href={SITE.phoneHref} variant="white" icon={<Phone className="size-4" aria-hidden />}>
-                Call {SITE.phone}
+                <span className="lg:hidden">Call {SITE.phone}</span>
+                <span className="hidden lg:inline">Call our team</span>
               </ButtonAnchor>
               <p className="mt-1.5 text-center text-xs text-white/50">{SITE.hours}</p>
             </div>

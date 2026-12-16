@@ -5,7 +5,6 @@ import {
   INSPECTION_TYPES,
   LAND_TYPES,
   LISTING_KINDS,
-  PROPERTIES,
   PROPERTY_TYPES,
   STATES,
   TIME_SLOTS,
@@ -38,7 +37,7 @@ function checkPerson(input: Record<string, unknown>, errors: FieldErrors, prefix
 
 export function validateInspection(input: Record<string, unknown>, today = new Date()): FieldErrors {
   const errors: FieldErrors = {}
-  if (!PROPERTIES.some((p) => p.slug === str(input.property))) errors.property = 'Choose a property to inspect.'
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(str(input.property))) errors.property = 'Choose a property to inspect.'
   if (!INSPECTION_TYPES.some((t) => t.value === str(input.type))) errors.type = 'Choose an inspection type.'
   const date = str(input.date)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {

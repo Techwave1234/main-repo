@@ -9,10 +9,10 @@ import {
   ChevronRight,
   ExternalLink,
   FileCheck2,
+  LoaderCircle,
   MapPin,
   MapPinned,
   Phone,
-  Play,
   Ruler,
   ShieldCheck,
 } from 'lucide-react'
@@ -24,8 +24,9 @@ import { InspectionScheduler } from '../components/InspectionScheduler'
 import { PaymentCalculator } from '../components/PaymentCalculator'
 import { Badge, VerifiedBadge } from '../components/Primitives'
 import { WhatsAppIcon } from '../components/icons'
-import { findProperty, type Property } from '../data'
+import { type Property } from '../data'
 import { cx } from '../lib/cx'
+import { useListings } from '../lib/listings'
 import { longDate, naira, propertyWhatsappUrl, telHref } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -39,34 +40,30 @@ const initials = (name: string) =>
 
 export function PropertyDetail() {
   const { slug } = useParams()
+  const { findProperty, loading } = useListings()
   const property = findProperty(slug)
-  useDocumentTitle(property?.title)
+  useDocumentTitle(loading ? 'Loading property' : property ? property.title : 'Property not found')
 
   const [activeImg, setActiveImg] = useState(0)
-  const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
     setActiveImg(0)
-    setPlaying(false)
   }, [slug])
 
+  if (loading) return <PropertyLoading />
   if (!property) return <PropertyNotFound />
 
-  return <PropertyView property={property} activeImg={activeImg} setActiveImg={setActiveImg} playing={playing} setPlaying={setPlaying} />
+  return <PropertyView property={property} activeImg={activeImg} setActiveImg={setActiveImg} />
 }
 
 function PropertyView({
   property: p,
   activeImg,
   setActiveImg,
-  playing,
-  setPlaying,
 }: {
   property: Property
   activeImg: number
   setActiveImg: (n: number) => void
-  playing: boolean
-  setPlaying: (v: boolean) => void
 }) {
   const isRent = p.purpose === 'Rent'
   const index = Math.min(activeImg, p.images.length - 1)
@@ -241,40 +238,6 @@ function PropertyView({
             </ul>
           </section>
 
-          {/* Video walkthrough */}
-          <section aria-labelledby="video-title">
-            <h2 id="video-title" className="section-title text-2xl md:text-[28px]">
-              Video walkthrough
-            </h2>
-            <p className="mt-1.5 text-sm text-muted">Take a guided tour of the property before you book a physical inspection.</p>
-            <div className="relative mt-4 aspect-video overflow-hidden rounded-[26px] border border-charcoal/10 bg-charcoal shadow-card">
-              {playing ? (
-                <iframe
-                  className="absolute inset-0 size-full"
-                  src={`https://www.youtube-nocookie.com/embed/${p.videoId}?autoplay=1&rel=0`}
-                  title={`Video walkthrough of ${p.title}`}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                />
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setPlaying(true)}
-                  aria-label={`Play video walkthrough of ${p.title}`}
-                  className="group relative block size-full text-left"
-                >
-                  <img src={p.images[0]} alt="" loading="lazy" className="size-full object-cover opacity-80 transition-opacity duration-300 group-hover:opacity-65" />
-                  <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-t from-charcoal/85 via-charcoal/25 to-transparent px-4 text-center text-white">
-                    <span className="round inline-flex size-16 items-center justify-center rounded-full bg-gold text-charcoal shadow-[var(--shadow-float)] transition-transform duration-300 group-hover:scale-105">
-                      <Play className="ml-1 size-7 fill-current" aria-hidden />
-                    </span>
-                    <span className="text-sm font-bold tracking-wide md:text-[15px]">Watch the video walkthrough</span>
-                  </span>
-                </button>
-              )}
-            </div>
-          </section>
-
           {/* Neighbourhood highlights */}
           <section aria-labelledby="area-title">
             <h2 id="area-title" className="section-title text-2xl md:text-[28px]">
@@ -414,6 +377,15 @@ function PropertyView({
         </div>
       </div>
     </div>
+  )
+}
+
+function PropertyLoading() {
+  return (
+    <section className="container-page flex flex-col items-center py-24 text-center">
+      <LoaderCircle className="size-7 animate-spin text-brand" aria-hidden />
+      <p className="mt-3 text-sm font-semibold text-ink-2">Loading property…</p>
+    </section>
   )
 }
 

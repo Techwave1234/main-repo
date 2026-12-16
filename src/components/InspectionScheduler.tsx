@@ -53,7 +53,7 @@ export function InspectionScheduler({ property }: { property: Property }) {
   if (result) {
     const typeLabel = INSPECTION_TYPES.find((t) => t.value === result.type)?.label ?? result.type
     return (
-      <div className="rounded-[24px] border border-success/25 bg-gradient-to-br from-success-soft to-white p-6 shadow-card" role="status">
+      <div id="book-inspection" className="scroll-mt-28 rounded-[24px] border border-success/25 bg-gradient-to-br from-success-soft to-white p-6 shadow-card" role="status">
         <span className="round mb-3 inline-flex size-11 items-center justify-center rounded-full bg-gradient-to-b from-brand-3 to-brand text-white shadow-[0_10px_20px_-14px_rgb(6_78_59/0.9)]">
           <CircleCheckBig className="size-5" aria-hidden />
         </span>

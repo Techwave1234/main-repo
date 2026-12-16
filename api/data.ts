@@ -6,14 +6,13 @@ export const SITE = {
   tagline: 'Verified homes and land across Nigeria.',
   description:
     'Emerald Acres is a nationwide Nigerian real estate marketplace for buying houses, buying land and renting homes, with verified titles and scheduled inspections.',
-  phone: '+234 801 234 5678',
-  phoneHref: 'tel:+2348012345678',
-  whatsapp: '2348012345678',
+  phone: '+234 809 555 0192',
+  phoneHref: 'tel:+2348095550192',
+  whatsapp: '2348095550192',
   email: 'hello@emeraldacres.ng',
   supportEmail: 'support@emeraldacres.ng',
   hours: 'Mon – Sat, 8:00 AM – 6:00 PM (WAT)',
   address: 'Plot 14, Cadastral Zone B02, Durumi District, Abuja, FCT',
-  videoTourId: 'prOBUeF2aGc',
   socials: [
     { id: 'facebook', label: 'Facebook', href: 'https://facebook.com' },
     { id: 'instagram', label: 'Instagram', href: 'https://instagram.com' },
@@ -23,7 +22,7 @@ export const SITE = {
 } as const
 
 export const OFFICES = [
-  { city: 'Abuja (Head Office)', address: 'Plot 14, Cadastral Zone B02, Durumi District, Abuja, FCT', phone: '+234 801 234 5678' },
+  { city: 'Abuja (Head Office)', address: 'Plot 14, Cadastral Zone B02, Durumi District, Abuja, FCT', phone: '+234 809 555 0192' },
   { city: 'Lagos Office', address: '18B Admiralty Way, Lekki Phase 1, Lagos', phone: '+234 802 555 0102' },
   { city: 'Port Harcourt Desk', address: '7 Evo Road, Old GRA, Port Harcourt, Rivers', phone: '+234 807 555 0105' },
 ] as const
@@ -62,13 +61,18 @@ export const TIME_SLOTS = ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 
 
 export const PRICE_RANGES = [
   { label: 'Any budget', min: 0, max: 0 },
-  { label: 'Under ₦5M', min: 0, max: 5_000_000 },
-  { label: '₦5M – ₦20M', min: 5_000_000, max: 20_000_000 },
-  { label: '₦20M – ₦50M', min: 20_000_000, max: 50_000_000 },
-  { label: '₦50M – ₦100M', min: 50_000_000, max: 100_000_000 },
-  { label: '₦100M – ₦250M', min: 100_000_000, max: 250_000_000 },
-  { label: '₦250M – ₦500M', min: 250_000_000, max: 500_000_000 },
-  { label: 'Above ₦500M', min: 500_000_000, max: 0 },
+  { label: '₦50M - ₦150M', min: 50_000_000, max: 150_000_000 },
+  { label: '₦150M - ₦350M', min: 150_000_000, max: 350_000_000 },
+  { label: '₦350M - ₦700M', min: 350_000_000, max: 700_000_000 },
+  { label: '₦700M+', min: 700_000_000, max: 0 },
+] as const
+
+export const RENT_PRICE_RANGES = [
+  { label: 'Any budget', min: 0, max: 0 },
+  { label: 'Under ₦2M', min: 0, max: 2_000_000 },
+  { label: '₦2M - ₦5M', min: 2_000_000, max: 5_000_000 },
+  { label: '₦5M - ₦10M', min: 5_000_000, max: 10_000_000 },
+  { label: '₦10M+', min: 10_000_000, max: 0 },
 ] as const
 
 export const PRICE_STEPS = [
@@ -171,6 +175,16 @@ export const PHOTOS = {
   commercial2: '/images/prop-commercial-2.jpg',
   landDry: '/images/prop-land-dry.jpg',
   landEstate: '/images/prop-land-estate.jpg',
+  duplexLekki: '/images/prop-duplex-lekki.jpg',
+  duplexAjah: '/images/prop-duplex-ajah.jpg',
+  duplexLekki2: '/images/prop-duplex-lekki2.jpg',
+  bungalowKano: '/images/prop-bungalow-kano.jpg',
+  flatOldGra: '/images/prop-flat-oldgra.jpg',
+  flatEnugu: '/images/prop-flat-enugu.jpg',
+  flatIbadan: '/images/prop-flat-ibadan.jpg',
+  landWoji: '/images/prop-land-woji.jpg',
+  plotAlakia: '/images/prop-plot-alakia.jpg',
+  plotSharada: '/images/prop-plot-sharada.jpg',
 } as const
 
 // ---------------------------------------------------------------------------
@@ -199,7 +213,6 @@ export type Property = {
   verified: boolean
   featured?: boolean
   images: string[]
-  videoId: string
   summary: string
   description: string[]
   features: string[]
@@ -218,8 +231,6 @@ export const AGENTS: Record<string, Agent> = {
   funmi: { name: 'Funmi Adeyemi', role: 'Sales Agent, Ibadan', phone: '+234 809 555 0106', whatsapp: '2348095550106' },
 }
 
-const V = SITE.videoTourId
-
 export const PROPERTIES: Property[] = [
   {
     slug: 'guzape-5-bedroom-detached-duplex',
@@ -237,7 +248,6 @@ export const PROPERTIES: Property[] = [
     verified: true,
     featured: true,
     images: [PHOTOS.duplex1, PHOTOS.living, PHOTOS.kitchen, PHOTOS.duplex2],
-    videoId: V,
     summary: 'A quiet, gated family duplex on the Guzape hills with a private cinema and staff quarters.',
     description: [
       'Set behind a private gate on the quiet slopes of Guzape District, this detached duplex gives you space, privacy and a clear view of the Abuja skyline. Every room is finished with imported porcelain tiles, tall windows and built-in wardrobes.',
@@ -265,7 +275,6 @@ export const PROPERTIES: Property[] = [
     verified: true,
     featured: true,
     images: [PHOTOS.duplex2, PHOTOS.kitchen, PHOTOS.living],
-    videoId: V,
     summary: 'A modern smart home in central Mabushi, minutes from the Federal Secretariat and Wuse market.',
     description: [
       'This newly finished duplex in Mabushi combines a clean contemporary facade with a practical family layout. Smart switches, smart locks and pre-installed AC units are included.',
@@ -292,8 +301,7 @@ export const PROPERTIES: Property[] = [
     titleType: 'C of O',
     verified: true,
     featured: true,
-    images: [PHOTOS.duplex1, PHOTOS.living, PHOTOS.kitchen],
-    videoId: V,
+    images: [PHOTOS.duplexLekki, PHOTOS.living, PHOTOS.kitchen, PHOTOS.duplex1],
     summary: 'A premium detached duplex on a quiet Lekki Phase 1 street with a private pool and BQ.',
     description: [
       'A rare detached duplex on one of the most desirable streets in Lekki Phase 1. The house sits on a full plot with a landscaped garden, a private pool and parking for five cars.',
@@ -320,8 +328,7 @@ export const PROPERTIES: Property[] = [
     titleType: 'Excision',
     verified: true,
     featured: true,
-    images: [PHOTOS.duplex2, PHOTOS.living, PHOTOS.kitchen],
-    videoId: V,
+    images: [PHOTOS.duplexAjah, PHOTOS.living, PHOTOS.kitchen],
     summary: 'A well-priced family duplex in a gated Ajah estate with excellent road access.',
     description: [
       'This contemporary duplex sits in a small gated estate in Ajah with a functioning residents association and a single entrance gate. It is finished to a high standard and ready for immediate occupation.',
@@ -348,7 +355,6 @@ export const PROPERTIES: Property[] = [
     titleType: 'C of O',
     verified: true,
     images: [PHOTOS.bungalow1, PHOTOS.living, PHOTOS.kitchen],
-    videoId: V,
     summary: 'A solid family bungalow on a spacious plot in one of Enugu’s most established neighbourhoods.',
     description: [
       'A well-built detached bungalow on a full plot in Independence Layout, surrounded by mature trees and long-standing family homes. The house has been freshly painted and rewired.',
@@ -375,7 +381,6 @@ export const PROPERTIES: Property[] = [
     titleType: 'Registered Survey',
     verified: false,
     images: [PHOTOS.bungalow2, PHOTOS.living],
-    videoId: V,
     summary: 'A roomy bungalow on a corner plot in old Bodija, ideal for a large family or home office.',
     description: [
       'This four-bedroom bungalow sits on a corner plot in the leafy Bodija area of Ibadan. The rooms are generous, and the sitting room can hold a large family gathering with ease.',
@@ -401,8 +406,7 @@ export const PROPERTIES: Property[] = [
     sqm: 240,
     titleType: 'R of O',
     verified: true,
-    images: [PHOTOS.bungalow1, PHOTOS.kitchen],
-    videoId: V,
+    images: [PHOTOS.bungalowKano, PHOTOS.kitchen, PHOTOS.bungalow1],
     summary: 'A cool, well-kept bungalow with a private garden in the calm Nassarawa GRA.',
     description: [
       'A neat bungalow in the government reserved area of Nassarawa, Kano. The house is built for comfort in the northern climate, with high ceilings and cross ventilation in every room.',
@@ -429,8 +433,7 @@ export const PROPERTIES: Property[] = [
     titleType: 'C of O',
     verified: true,
     featured: true,
-    images: [PHOTOS.flatInterior, PHOTOS.flat1, PHOTOS.living],
-    videoId: V,
+    images: [PHOTOS.flat1, PHOTOS.flatInterior, PHOTOS.living],
     summary: 'A serviced three-bedroom flat in a secure Gwarinpa estate with backup power and water.',
     description: [
       'A bright, serviced flat on the first floor of a small block in Gwarinpa. The rent includes security, refuse collection, water and maintenance of the common areas.',
@@ -458,7 +461,6 @@ export const PROPERTIES: Property[] = [
     verified: true,
     featured: true,
     images: [PHOTOS.flatInterior, PHOTOS.living, PHOTOS.flat1],
-    videoId: V,
     summary: 'An elegant two-bedroom flat in Old Ikoyi with a balcony, pool access and 24-hour power.',
     description: [
       'A tastefully finished two-bedroom apartment in a small, well-managed building in Ikoyi. The flat is let partly furnished and has a wide balcony facing the pool.',
@@ -484,8 +486,7 @@ export const PROPERTIES: Property[] = [
     sqm: 120,
     titleType: "Governor's Consent",
     verified: true,
-    images: [PHOTOS.flatInterior, PHOTOS.kitchen],
-    videoId: V,
+    images: [PHOTOS.living, PHOTOS.flatInterior, PHOTOS.kitchen],
     summary: 'A central city flat in Wuse 2, steps from offices, banks and restaurants.',
     description: [
       'A modern two-bedroom flat in the heart of Wuse 2, ideal for professionals or a small family. The apartment has an open living and dining area, a fitted kitchen and two en-suite bedrooms.',
@@ -511,8 +512,7 @@ export const PROPERTIES: Property[] = [
     sqm: 118,
     titleType: 'C of O',
     verified: false,
-    images: [PHOTOS.flatInterior, PHOTOS.flat1],
-    videoId: V,
+    images: [PHOTOS.flatOldGra, PHOTOS.flatInterior, PHOTOS.flat1],
     summary: 'A quiet, well-kept flat in Old GRA with a large balcony and secure parking.',
     description: [
       'A comfortable two-bedroom flat on the first floor of a family-owned block in Old GRA. The rooms are spacious and the balcony looks over a tree-filled compound.',
@@ -538,8 +538,7 @@ export const PROPERTIES: Property[] = [
     sqm: 130,
     titleType: 'Registered Survey',
     verified: false,
-    images: [PHOTOS.flatInterior, PHOTOS.living, PHOTOS.flat1],
-    videoId: V,
+    images: [PHOTOS.flatEnugu, PHOTOS.flatInterior, PHOTOS.living, PHOTOS.flat1],
     summary: 'A family-sized flat in Trans-Ekulu with a spacious living room and easy access to Abakpa.',
     description: [
       'This three-bedroom flat in Trans-Ekulu offers good value for families working in Enugu. The living room is large enough for a dining corner, and the kitchen has a separate store.',
@@ -565,8 +564,7 @@ export const PROPERTIES: Property[] = [
     sqm: 100,
     titleType: 'R of O',
     verified: false,
-    images: [PHOTOS.flatInterior, PHOTOS.flat1],
-    videoId: V,
+    images: [PHOTOS.flatIbadan, PHOTOS.flatInterior, PHOTOS.flat1],
     summary: 'An affordable two-bedroom flat in a quiet Ibadan block close to Ring Road.',
     description: [
       'A neat two-bedroom flat in a well-kept block off Ring Road, Ibadan. The flat has been recently repainted and has prepaid electricity.',
@@ -592,8 +590,7 @@ export const PROPERTIES: Property[] = [
     sqm: 350,
     titleType: 'Excision',
     verified: true,
-    images: [PHOTOS.duplex2, PHOTOS.living, PHOTOS.kitchen],
-    videoId: V,
+    images: [PHOTOS.duplexLekki2, PHOTOS.living, PHOTOS.kitchen],
     summary: 'A bright family duplex in a gated Lekki Phase 2 estate with a private garden.',
     description: [
       'A modern four-bedroom duplex in a gated estate in Lekki Phase 2, let on an annual basis. The house has a private garden, a fitted kitchen and a large living room.',
@@ -620,7 +617,6 @@ export const PROPERTIES: Property[] = [
     titleType: "Governor's Consent",
     verified: true,
     images: [PHOTOS.commercial, PHOTOS.commercial2],
-    videoId: V,
     summary: 'A fully let three-floor office building in Wuse Zone 4 with steady rental income.',
     description: [
       'A standalone commercial building in Wuse Zone 4, currently let to two corporate tenants. The building has three floors, a lift, a large car park and a standby generator.',
@@ -647,7 +643,6 @@ export const PROPERTIES: Property[] = [
     titleType: 'C of O',
     verified: true,
     images: [PHOTOS.commercial2, PHOTOS.commercial],
-    videoId: V,
     summary: 'A ground-floor commercial space in a busy Victoria Island office building.',
     description: [
       'This ground-floor space sits in a prime building on Adeola Odeku Street, Victoria Island. It has a wide glass frontage, high foot traffic and a private entrance.',
@@ -675,7 +670,6 @@ export const PROPERTIES: Property[] = [
     verified: true,
     featured: true,
     images: [PHOTOS.landEstate, PHOTOS.landDry],
-    videoId: V,
     summary: 'A fully serviced 500 sqm plot in a gated Abuja estate, ready to build.',
     description: [
       'A clean, surveyed plot of 500 sqm in the gated Kiyami Estate, off the Airport Road corridor. The plot is dry, level and fenced at the perimeter of the estate.',
@@ -703,7 +697,6 @@ export const PROPERTIES: Property[] = [
     verified: true,
     featured: true,
     images: [PHOTOS.landDry, PHOTOS.landEstate],
-    videoId: V,
     summary: 'Two contiguous dry plots with excision, ideal for a country home or farm estate.',
     description: [
       'Two contiguous plots of 500 sqm each (1,000 sqm total) on dry, sandy land near Epe Resort Road. The land is clear, with no drainage or erosion issues.',
@@ -729,8 +722,7 @@ export const PROPERTIES: Property[] = [
     sqm: 1000,
     titleType: 'C of O',
     verified: true,
-    images: [PHOTOS.landDry, PHOTOS.landEstate],
-    videoId: V,
+    images: [PHOTOS.landWoji, PHOTOS.landEstate, PHOTOS.landDry],
     summary: 'A full plot of dry land in Woji with a C of O, suitable for a family home or rental block.',
     description: [
       'A 1,000 sqm plot of dry land on a quiet street in Woji, Port Harcourt. The land is well above flood level and has palm trees along the back boundary.',
@@ -756,8 +748,7 @@ export const PROPERTIES: Property[] = [
     sqm: 450,
     titleType: 'Registered Survey',
     verified: false,
-    images: [PHOTOS.landEstate, PHOTOS.landDry],
-    videoId: V,
+    images: [PHOTOS.plotAlakia, PHOTOS.landEstate, PHOTOS.landDry],
     summary: 'An affordable 450 sqm plot in a developing estate near Alakia, Ibadan.',
     description: [
       'A 450 sqm plot in a planned residential estate near Alakia GRA, Ibadan. The estate is graded and a new access road is under construction.',
@@ -783,8 +774,7 @@ export const PROPERTIES: Property[] = [
     sqm: 600,
     titleType: 'R of O',
     verified: true,
-    images: [PHOTOS.landEstate, PHOTOS.landDry],
-    videoId: V,
+    images: [PHOTOS.plotSharada, PHOTOS.landEstate, PHOTOS.landDry],
     summary: 'A corner plot of 600 sqm in Sharada with a registered Right of Occupancy.',
     description: [
       'A spacious corner plot in the Sharada area of Kano, close to the industrial layout and the ring road. The land is dry and level, with a wall on one side.',

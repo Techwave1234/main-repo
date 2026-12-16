@@ -1,34 +1,13 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BadgeCheck,
-  CalendarCheck,
-  Check,
-  HandCoins,
-  MapPinned,
-  ShieldCheck,
-} from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BadgeCheck, Check } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { ButtonLink } from '../components/Button'
 import { PropertyCard } from '../components/PropertyCard'
 import { SectionHeading } from '../components/Primitives'
 import { SearchBar } from '../components/SearchBar'
-import { FEATURED_CITIES, PHOTOS, PROPERTIES, SITE, TRUST_POINTS } from '../data'
+import { FEATURED_CITIES, PHOTOS, SITE } from '../data'
+import { useListings } from '../lib/listings'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
-
-const TRUST_ICONS: Record<string, typeof MapPinned> = {
-  coverage: MapPinned,
-  titles: ShieldCheck,
-  fees: HandCoins,
-  inspections: CalendarCheck,
-}
-
-const GOALS = [
-  { title: 'Buy a home', body: 'Duplexes, bungalows and flats with checked titles.', to: '/buy?purpose=Buy%20House', image: PHOTOS.duplex1, count: PROPERTIES.filter((p) => p.purpose === 'Buy House').length },
-  { title: 'Buy land', body: 'Dry land and serviced estate plots, ready to build.', to: '/buy?purpose=Buy%20Land', image: PHOTOS.landEstate, count: PROPERTIES.filter((p) => p.purpose === 'Buy Land').length },
-  { title: 'Rent a home', body: 'Flats, duplexes and commercial space for rent.', to: '/rent', image: PHOTOS.flatInterior, count: PROPERTIES.filter((p) => p.purpose === 'Rent').length },
-]
 
 const STEPS = [
   { n: '01', title: 'Search and shortlist', body: 'Filter by purpose, state, city, price, bedrooms, property type and title status.' },
@@ -39,7 +18,13 @@ const STEPS = [
 
 export function Home() {
   useDocumentTitle()
-  const featured = PROPERTIES.filter((p) => p.featured).slice(0, 6)
+  const { properties } = useListings()
+  const featured = properties.filter((p) => p.featured).slice(0, 6)
+  const goals = [
+    { title: 'Buy a home', body: 'Duplexes, bungalows and flats with checked titles.', to: '/buy?purpose=Buy%20House', image: PHOTOS.duplex1, count: properties.filter((p) => p.purpose === 'Buy House').length },
+    { title: 'Buy land', body: 'Dry land and serviced estate plots, ready to build.', to: '/buy?purpose=Buy%20Land', image: PHOTOS.landEstate, count: properties.filter((p) => p.purpose === 'Buy Land').length },
+    { title: 'Rent a home', body: 'Flats, duplexes and commercial space for rent.', to: '/rent', image: PHOTOS.flatInterior, count: properties.filter((p) => p.purpose === 'Rent').length },
+  ]
 
   return (
     <>
@@ -57,7 +42,7 @@ export function Home() {
           <div className="max-w-3xl animate-fade-up text-white">
             <p className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white/8 px-4 py-1.5 text-[10.5px] font-bold tracking-[0.16em] text-gold-3 uppercase backdrop-blur-md">
               <BadgeCheck className="size-4" aria-hidden />
-              Trusted nationwide · all 36 states + FCT Abuja
+              Title verification · Land Registry search · Zero hidden fees
             </p>
             <h1 className="heading-xl mt-6 text-display text-white">
               Find a place you’ll be proud to <span className="text-gold-2 italic">call yours.</span>
@@ -85,24 +70,54 @@ export function Home() {
         <SearchBar />
       </div>
 
-      {/* Trust strip */}
-      <section aria-label="Why Emerald Acres" className="container-page mt-10">
-        <ul className="grid gap-px overflow-hidden rounded-[24px] border border-line bg-line shadow-card sm:grid-cols-2 lg:grid-cols-4">
-          {TRUST_POINTS.map((t) => {
-            const Icon = TRUST_ICONS[t.id]
-            return (
-              <li key={t.id} className="flex items-start gap-4 bg-surface p-6">
-                <span className="round inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-gradient-to-b from-brand-soft to-white text-brand shadow-[0_10px_20px_-14px_rgb(6_78_59/0.6)]">
-                  <Icon className="size-5" aria-hidden />
-                </span>
+      {/* Asymmetric market trust and title verification strip */}
+      <section aria-label="Market trust and title verification" className="container-page mt-10">
+        <div className="grid gap-px overflow-hidden rounded-[24px] border border-line bg-line shadow-card lg:grid-cols-12">
+          <div className="bg-surface p-7 md:p-9 lg:col-span-7">
+            <p className="eyebrow">Live market trust bar</p>
+            <div className="mt-6 grid gap-7 sm:grid-cols-[1.15fr_1fr] sm:items-start">
+              <div>
+                <p className="font-display text-[clamp(3.4rem,2.4rem+2.6vw,5.2rem)] leading-[0.9] font-semibold tracking-[-0.035em] text-brand">
+                  ₦48B<span className="text-gold">+</span>
+                </p>
+                <p className="mt-3 text-[12px] font-bold tracking-[0.18em] text-charcoal uppercase">Verified Inventory</p>
+                <p className="mt-2 max-w-[24ch] text-[13.5px] leading-relaxed text-muted">
+                  Homes, land and commercial space with checked titles across Nigeria.
+                </p>
+              </div>
+              <dl className="grid gap-5 border-t border-line pt-5 sm:border-t-0 sm:border-l sm:border-line sm:pt-0 sm:pl-6">
                 <div>
-                  <h2 className="text-[15.5px] font-bold tracking-[-0.01em] text-charcoal">{t.title}</h2>
-                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">{t.body}</p>
+                  <dt className="font-display text-[clamp(1.9rem,1.5rem+1vw,2.5rem)] leading-none font-semibold tracking-[-0.02em] text-charcoal tabular">
+                    100%
+                  </dt>
+                  <dd className="mt-1.5 text-[13px] leading-snug text-ink-2">Physical Title Search at the Land Registry</dd>
                 </div>
-              </li>
-            )
-          })}
-        </ul>
+                <div>
+                  <dt className="font-display text-[clamp(1.9rem,1.5rem+1vw,2.5rem)] leading-none font-semibold tracking-[-0.02em] text-charcoal">Zero</dt>
+                  <dd className="mt-1.5 text-[13px] leading-snug text-ink-2">Hidden Agency Fees</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+          <div className="bg-surface p-7 md:p-9 lg:col-span-5">
+            <h2 className="eyebrow">How our title verification works</h2>
+            <ol className="mt-6 flex flex-col gap-5">
+              {[
+                { n: '01', title: 'Land Registry search', body: 'Our documentation team runs a physical search on the title at the state land registry.' },
+                { n: '02', title: 'Survey and ownership check', body: 'We confirm the survey plan, boundaries and the true owner before listing.' },
+                { n: '03', title: 'Gold Verified Title badge', body: 'Only properties that pass the check carry the gold Verified Title badge.' },
+              ].map((s) => (
+                <li key={s.n} className="flex items-start gap-4">
+                  <span className="font-display text-[22px] leading-none font-semibold text-gold-ink tabular">{s.n}</span>
+                  <div className="border-l border-line pl-4">
+                    <h3 className="text-[15px] font-bold text-charcoal">{s.title}</h3>
+                    <p className="mt-1 text-[13px] leading-relaxed text-muted">{s.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </section>
 
       {/* Featured listings */}
@@ -129,6 +144,11 @@ export function Home() {
                 <PropertyCard property={p} className="h-full" />
               </li>
             ))}
+            {featured.length === 0 && (
+              <li className="rounded-[24px] border border-line bg-canvas p-8 text-center text-sm text-muted sm:col-span-2 xl:col-span-3">
+                No featured listings right now. Use the search above or browse all properties.
+              </li>
+            )}
           </ul>
           <div className="mt-10 flex justify-center">
             <ButtonLink to="/buy" variant="primary" iconRight={<ArrowRight className="size-4" aria-hidden />}>
@@ -146,7 +166,7 @@ export function Home() {
           body="Choose your goal and we will show you the right listings, already filtered."
         />
         <ul className="grid gap-5 md:grid-cols-3">
-          {GOALS.map((g) => (
+          {goals.map((g) => (
             <li key={g.title}>
               <Link
                 to={g.to}
@@ -190,7 +210,7 @@ export function Home() {
           />
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURED_CITIES.map((c) => {
-              const count = PROPERTIES.filter((p) => p.state === c.state).length
+              const count = properties.filter((p) => p.state === c.state && p.purpose !== 'Rent').length
               return (
                 <li key={c.city}>
                   <Link

@@ -111,6 +111,7 @@ export function PropertyFilters({ mode, filters, activeCount, onChange, onReset,
           {(p) => (
             <Select {...p} value={filters.title} onChange={(e) => onChange('title', e.target.value)}>
               <option value="">Any title status</option>
+              {filters.title === 'Gazette' && <option value="Gazette">Gazette</option>}
               {TITLE_TYPES.map((t) => (
                 <option key={t} value={t}>
                   {t}
